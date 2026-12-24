@@ -39,7 +39,8 @@ with tempfile.TemporaryDirectory() as tmp, torch.inference_mode():
     for prompt in json.loads((DATA / "prompts.json").read_text()):
         if prompt["frame"] >= count:
             continue
-        p = np.array(prompt["points"], np.float32)   # x, y, label (1 = hand, 0 = not hand)
+        # x, y, label (1 = hand, 0 = not hand). "added_later" is a click on the index finger that the original run lacked
+        p = np.array(prompt["points"] + prompt.get("added_later", []), np.float32)
         predictor.add_new_points_or_box(state, frame_idx=prompt["frame"], obj_id=1, points=p[:, :2],
                                         labels=p[:, 2].astype(np.int32))
     n = 0
