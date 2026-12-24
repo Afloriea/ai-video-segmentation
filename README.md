@@ -1,6 +1,6 @@
-# Evaluating Meta AI's Vision Foundation Model for Video Segmentation
+# Zero-Shot Video Segmentation with a Vision Foundation Model: A Comparative Evaluation
 
-An applied AI study: can Meta AI's **Segment Anything Model 2 (SAM 2)**, used zero-shot with a few prompts, replace classic computer vision for cutting a moving hand out of video? It was tested against hand-written colour rules and GrabCut on the same 244 frames. The remaining errors were traced to their causes, and the best version was used in a finished animation.
+Can Meta AI's **Segment Anything Model 2 (SAM 2)**, used zero-shot with a few prompts, replace classic computer vision for cutting a moving hand out of video? It was tested against hand-written colour rules and GrabCut on the same 244 frames. The remaining errors were traced to their causes, and the best version was used in a finished animation.
 
 **Keywords:** Computer Vision · Vision Foundation Models · Meta AI Segment Anything · Zero-Shot Video Segmentation · Visual Prompting · Model Evaluation · Error Analysis · Image Matting
 
