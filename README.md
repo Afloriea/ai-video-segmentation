@@ -1,8 +1,10 @@
-# Colour Rules, GrabCut or SAM 2? Testing Ways to Cut a Moving Hand out of Video
+# Evaluating Meta AI's Vision Foundation Model for Video Segmentation
 
-A small study in video segmentation and matting. The test case is a four-second phone clip of a hand putting down a card, which has to be cut out cleanly enough to sit in an animated scene. Three ways of finding the hand's outline were tested on the same 244 frames, the remaining errors were traced to their causes, and the best version was used in a finished animation.
+An applied AI study: can Meta AI's **Segment Anything Model 2 (SAM 2)**, used zero-shot with a few prompts, replace classic computer vision for cutting a moving hand out of video? It was tested against hand-written colour rules and GrabCut on the same 244 frames. The remaining errors were traced to their causes, and the best version was used in a finished animation.
 
-**Methods:** video segmentation (SAM 2.1) · GrabCut · colour thresholding · alpha matting · evaluation without ground truth · error analysis
+**Keywords:** Computer Vision · Vision Foundation Models · Meta AI Segment Anything · Zero-Shot Video Segmentation · Visual Prompting · Model Evaluation · Error Analysis · Image Matting
+
+**Tools:** Python · PyTorch · OpenCV · NumPy
 
 ![Phone footage on the left, finished composite on the right](docs/demo.gif)
 
@@ -16,21 +18,22 @@ A small study in video segmentation and matting. The test case is a four-second 
 |---|---|
 | **Question** | Which method gives a usable outline of a moving hand when the scene's colours are misleading, and what still has to be fixed afterwards? |
 | **Test clip** | 244 frames at 60 fps, 1080 px, one hand, plus one photo of the empty table |
-| **Compared** | Hand-written colour rules, GrabCut, SAM 2.1 (raw), SAM 2.1 with clean-up |
+| **Model** | Meta AI SAM 2.1 (base+ checkpoint), a promptable vision foundation model, used zero-shot |
+| **Baselines** | Hand-written colour rules and GrabCut |
 | **Main finding** | The colour rules barely flickered, yet their shape differed from the final outline by 9.7 % of the hand's area on average. GrabCut differed by 3.7 % and SAM 2's raw masks by 0.8 % |
-| **Second finding** | SAM 2 was sensitive to where the clicks were placed. One extra click on the index finger removed an error that otherwise came and went between frames |
+| **Second finding** | The model was sensitive to its prompts. One extra click on the index finger removed an error that otherwise came and went between frames |
 | **Status** | One clip, no hand-labelled masks yet, so the numbers are differences and not accuracy scores |
 
-SAM 2 is used as released. No model was trained.
+The model is used as released, with no training or fine-tuning.
 
 ---
 
 ## Research questions
 
 1. How far can colour alone go when the background is known?
-2. Does a pretrained video model give a better outline than a classic method started from the same colour mask?
+2. Does a pretrained foundation model give a better outline than a classic method started from the same colour mask?
 3. What errors remain in the best method, and where do they come from?
-4. How much do the clicks given to SAM 2 affect the result?
+4. How sensitive is the model to its prompts, the clicks that tell it what to track?
 
 ## Test setup
 
@@ -87,7 +90,7 @@ Checking the SAM 2 version frame by frame turned up ten defects. Three of them:
 
 Most came from three sources: SAM 2's 256 px mask grid, colour readings over the blue card, and motion blur. All ten, with causes and fixes, are in the [process log](docs/process-log.md).
 
-### 4. Click placement
+### 4. Prompt sensitivity
 
 None of the 15 clicks was on the index finger. To see whether that mattered, SAM 2 was run again on the first four frames in three conditions and compared with the stored masks (IoU, 1 = identical):
 
@@ -109,7 +112,7 @@ SAM 2.1 base+ took 47 minutes for 244 frames on a laptop CPU (Intel i3-1215U), a
 
 ## Conclusions
 
-- For this clip, **a pretrained video model was the better source for the outline**, and colour remained useful for the outer few pixels, where the model's mask is too coarse.
+- For this clip, **the pretrained foundation model was the better source for the outline**, and colour remained useful for the outer few pixels, where the model's mask is too coarse.
 - **Steadiness and correctness have to be checked separately.** The colour rules passed one and failed the other.
 - **Playing the video was not enough to judge quality.** The ten defects were found by inspecting single frames.
 
