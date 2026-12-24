@@ -1,4 +1,4 @@
-# Zero-Shot Video Segmentation with a Vision Foundation Model: A Comparative Evaluation
+# AI Video Segmentation: A Comparative Study
 
 Can Meta AI's **Segment Anything Model 2 (SAM 2)**, used zero-shot with a few prompts, replace classic computer vision for cutting a moving hand out of video? It was tested against hand-written colour rules and GrabCut on the same 244 frames. The remaining errors were traced to their causes, and the best version was used in a finished animation.
 
