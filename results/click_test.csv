@@ -1,0 +1,10 @@
+condition,frame,iou_with_stored_mask
+original footage + original clicks,1,0.9985
+original footage + original clicks,2,0.9991
+original footage + original clicks,3,0.9991
+repainted clip + original clicks,1,0.8131
+repainted clip + original clicks,2,0.9954
+repainted clip + original clicks,3,0.8135
+repainted clip + click on index finger,1,0.9947
+repainted clip + click on index finger,2,0.9952
+repainted clip + click on index finger,3,0.9955

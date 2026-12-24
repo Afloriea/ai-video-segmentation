@@ -1,6 +1,6 @@
 # Process log
 
-What was tried, what broke, and what fixed it. The [README](../README.md) has the short version.
+The working record behind the study: what was tried, what broke, and what fixed it. Questions, setup and results are in the [README](../README.md).
 
 Frame numbers refer to `data/clip.mp4` (0 to 243).
 
