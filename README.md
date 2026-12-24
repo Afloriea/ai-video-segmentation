@@ -37,7 +37,7 @@ The hand holds a business card, which is replaced by a photo. Three things make 
 
 The first version picked skin by colour and compared it with the empty table. It grew to seven rules, and each new rule repaired one place and broke another. The underside of the thumb, in shadow, was eaten away (frames 84 to 204), a dark finger went missing (36), and shadow was taken for hand (232).
 
-SAM 2 finds the hand by shape and context and remembers it from frame to frame. It needed 15 clicks on three frames. Colour still has a job, but a smaller one: it places the outer few pixels, where SAM 2's mask is too coarse.
+SAM 2 finds the hand by shape and context and remembers it from frame to frame. It was given 15 clicks on three frames. Colour still has a job, but a smaller one: it places the outer few pixels, where SAM 2's mask is too coarse.
 
 ![Outlines from four methods drawn on the same frames](docs/outlines.jpg)
 
@@ -86,6 +86,7 @@ What the numbers say:
 - **One clip, one hand, one table.** Several thresholds were tuned on this footage and would need checking on another skin tone or background.
 - **No ground truth yet.** The next step is to draw about ten masks by hand, without starting from any model's output, and score all methods on IoU and edge accuracy.
 - **Only one model size was run.** SAM 2 tiny and large on a GPU would show what accuracy costs in time.
+- **The clicks matter.** No click was placed on the index finger, and that caused the torn first frame shown above. One click per finger would have avoided it.
 - **It relies on a controlled shot:** fixed phone, empty-table photo, and a card with one flat colour.
 
 ---
@@ -127,7 +128,7 @@ python scripts/run_sam2.py --checkpoint path/to/sam2.1_hiera_base_plus.pt
 
 ## About the data
 
-- The card in the footage was a real business card. **Its print has been removed and repainted as plain colour** in every frame. The masks were made on the original frames, so regenerated masks can differ slightly.
+- The card in the footage was a real business card. **Its print has been removed and repainted as plain colour** in every frame. The stored masks were made from the original frames with 15 clicks. `run_sam2.py` adds one click on the index finger, because without it that finger drops out on some frames of the repainted clip. With it, the first four frames match the stored masks (IoU above 0.99); the full clip has not been re-run.
 - The streaks at the edges of the clip are repeated border pixels: the square crop reaches a little past the original video.
 
 ## Credits

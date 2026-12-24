@@ -115,7 +115,7 @@ def fixes():
     repeated = matte(clip.frames[40], clip.plate, clip.card(40), comp.outlines.mask(40), comp.outlines.reach(40),
                      comp.skin(40), comp.outlines.soft(40))[0]
     pairs = [
-        ("SAM 2's first frame\n(clicks only,\nno memory yet)", first(cut(0, raw.mask(0).astype(np.float32))),
+        ("SAM 2's first frame:\nno click on the\nindex finger", first(cut(0, raw.mask(0).astype(np.float32))),
          first(cut(0, comp.outlines.mask(0).astype(np.float32)))),
         ("256 px grid:\noutline cuts\ncorners", edge(drawn(clip.frames[24], raw.mask(24), (40, 40, 235))),
          edge(drawn(clip.frames[24], comp.outlines.mask(24), (40, 40, 235)))),

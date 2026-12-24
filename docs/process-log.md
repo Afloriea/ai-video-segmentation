@@ -50,7 +50,7 @@ SAM 2 fixed the strip between the fingers and the cut fingertip straight away. T
 
 | # | Problem | Cause | Fix |
 |---|---|---|---|
-| 1 | Hole torn through the index finger on the first frame | The prompted first frame has no memory yet | Use the second frame's mask |
+| 1 | Hole torn through the index finger on the first frame | None of the clicks was on that finger, and the first frame has no memory to fall back on | Use the second frame's mask (see below for the better fix) |
 | 2 | Specks beside the hand, pinholes in it | Noise in the mask | Keep the largest piece, fill holes under 64 px |
 | 3 | Outline zig-zags inside the true edge | SAM 2 predicts on a 256 px grid | Snap the probability to the frame's own edges with a guided filter before thresholding |
 | 4 | Thin fingertip under the card partly missing | SAM 2 is unsure there (0.1 to 0.5) | On the table, let chroma decide those pixels |
@@ -60,6 +60,8 @@ SAM 2 fixed the strip between the fingers and the cut fingertip straight away. T
 | 8 | A still thumb goes blurry for one frame | One-frame flicker in the mask read as fast motion | Median of the motion over five frames |
 | 9 | A step cut through the index finger | The card's straight edge showed past the photo | Move the photo to the card's right end |
 | 10 | Fingers run on as straight bars below the footage | The last row of pixels was repeated | Mirror the picture, and continue the outline along its slope |
+
+**Defect 1, looked at again later.** Re-running SAM 2 on the published clip, where the card's print is painted over, made the index finger drop out on every other frame. The same script on the original frames gave the stored masks back (first four frames: IoU above 0.998 on all but the prompted one). One extra click on the index finger settled it: IoU with the stored masks was above 0.99 on all four frames tested, the first one included. The original clicks had left that finger to a guess that only just went the right way. The rule for next time is one click on every finger. The extra click is marked `added_later` in `data/prompts.json`.
 
 Some automatic checks gave false alarms. A search for pale edges flagged frames where the bright spot was a snowy stamp in the background, so flagged frames were looked at before anything was changed.
 
